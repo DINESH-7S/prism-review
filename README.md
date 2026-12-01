@@ -98,7 +98,9 @@ performance: { enabled: true }
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Contributors are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, workflow and the areas you can own, and [SECURITY.md](SECURITY.md) to report vulnerabilities.
+
+[![Contributors](https://contrib.rocks/image?repo=DINESH-7S/prism-review)](https://github.com/DINESH-7S/prism-review/graphs/contributors)
 
 ## License
 

@@ -1,10 +1,35 @@
 # Contributing
 
-1. `pip install -e ".[dev]"`
-2. `ruff check src tests && pytest -q` must pass before you open a PR.
-3. Changes to `src/prism/prompts/`, `agents.py`, `aggregate.py` or the default model must
-   include benchmark numbers in the PR description (the benchmark lands in Phase 1).
-4. Keep PRs small and describe the failure mode they fix.
+Contributions from the team and from outside are welcome.
 
-Design rules that PRs must not break: agents have no tools; the review event is always
-`COMMENT`; inline comments only go on added lines; source code is never stored.
+## Setup
+```bash
+git clone https://github.com/DINESH-7S/prism-review && cd prism-review
+pip install -e ".[dev]"
+ruff check src tests && pytest -q
+```
+
+## Workflow
+1. Pick or open an issue and say you're taking it.
+2. Branch from `main`: `feat/<short-name>` or `fix/<short-name>`.
+3. Keep the PR small and say which failure mode it fixes.
+4. `ruff check src tests` and `pytest -q` must pass. Add or update tests with the change.
+5. Open a PR. One review is required before merge. Squash-merge.
+
+## Areas (pick one to own)
+| Area | Covers |
+|---|---|
+| Pipeline | `pipeline.py`, `github.py`, `diff.py`, config |
+| Agents | prompts, `agents.py`, `llm.py`, static-analysis hints |
+| Quality | benchmark cases, ablations, CI quality gate, feedback loop |
+| Reliability | Action packaging, `server/`, observability, security controls |
+
+Benchmark cases (a PR diff with labelled planted defects) are the easiest first contribution.
+
+## Rules PRs must not break
+- Agents have no tools, and the review event is always `COMMENT`.
+- Inline comments go only on added lines.
+- Source code is never stored.
+- Changes to `src/prism/prompts/`, `agents.py`, `aggregate.py` or the default model include benchmark numbers in the PR description (the benchmark is a roadmap item).
+
+Commit messages: short, imperative, plain.
